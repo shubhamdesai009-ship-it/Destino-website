@@ -28,6 +28,34 @@ const STATUS_OPTIONS = [
 
 let allEnquiries = [];
 
+// Format date for dashboard display
+function formatJourneyDate(date) {
+  if (!date) return "-";
+
+  const parts = String(date).split("-");
+
+  if (parts.length !== 3) return date;
+
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+// Format pickup time for dashboard display
+function formatPickupTime(time) {
+  if (!time) return "-";
+
+  const parts = String(time).split(":");
+
+  if (parts.length < 2) return time;
+
+  let hours = Number(parts[0]);
+  const minutes = parts[1];
+  const period = hours >= 12 ? "PM" : "AM";
+
+  hours = hours % 12 || 12;
+
+  return `${hours}:${minutes} ${period}`;
+}
+
 // Admin login
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -122,16 +150,24 @@ function createWhatsAppButton(item) {
 
     const customerName = item.customer_name || "Customer";
     const serviceName = item.service || "your journey";
+    const journeyDate = formatJourneyDate(item.journey_date);
+    const pickupTime = formatPickupTime(item.pickup_time);
 
     let message =
-      `Hello ${customerName}, thank you for contacting VIAREN. ` +
-      `We received your enquiry for ${serviceName}. ` +
+      `Hello ${customerName}, thank you for contacting VIAREN.\n\n` +
+      `We received your enquiry with the following details:\n\n` +
+      `Service: ${serviceName}\n` +
+      `Journey Date: ${journeyDate}\n` +
+      `Pickup Time: ${pickupTime}\n\n` +
       `Our team would be happy to assist you.`;
 
     if (item.status === "Confirmed" && item.booking_id) {
       message =
-        `Hello ${customerName}, your journey with VIAREN is confirmed! ` +
-        `Your Booking ID is ${item.booking_id}. ` +
+        `Hello ${customerName}, your journey with VIAREN is confirmed!\n\n` +
+        `Booking ID: ${item.booking_id}\n` +
+        `Service: ${serviceName}\n` +
+        `Journey Date: ${journeyDate}\n` +
+        `Pickup Time: ${pickupTime}\n\n` +
         `Thank you for choosing VIAREN.`;
     }
 
@@ -157,7 +193,10 @@ function renderEnquiries() {
       item.customer_name,
       item.phone,
       item.email,
-      item.service
+      item.service,
+      item.journey_date,
+      item.pickup_time,
+      item.status
     ].join(" ").toLowerCase();
 
     return searchableText.includes(searchTerm);
@@ -177,7 +216,7 @@ function renderEnquiries() {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
 
-    cell.colSpan = 9;
+    cell.colSpan = 10;
     cell.textContent = "No matching enquiries found.";
     row.appendChild(cell);
     enquiriesTable.appendChild(row);
@@ -201,7 +240,8 @@ function renderEnquiries() {
       item.phone || "-",
       item.email || "-",
       item.service || "-",
-      item.journey_date || "-",
+      formatJourneyDate(item.journey_date),
+      formatPickupTime(item.pickup_time),
       receivedDate
     ];
 
@@ -283,6 +323,7 @@ function exportEnquiries() {
     "Email",
     "Service",
     "Journey Date",
+    "Pickup Time",
     "Pickup Location",
     "Drop Location",
     "Message",
@@ -307,6 +348,7 @@ function exportEnquiries() {
     item.email,
     item.service,
     item.journey_date,
+    item.pickup_time,
     item.pickup_location,
     item.drop_location,
     item.message,
