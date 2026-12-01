@@ -692,7 +692,7 @@
           </div>
         </div>
 
-        <!-- KEEP THESE FORM IDs AND FIELD NAMES FOR script.js -->
+        <!-- JOURNEY ENQUIRY FORM -->
         <form class="contact-form" id="journeyForm" method="POST">
 
           <div class="form-top">
@@ -745,6 +745,29 @@
             <option>Partnership enquiry</option>
             <option>Other</option>
           </select>
+
+          <!-- NEW: JOURNEY DATE AND PICKUP TIME -->
+          <div class="form-row">
+            <div>
+              <label for="journey_date">Journey date</label>
+              <input
+                id="journey_date"
+                name="journey_date"
+                type="date"
+                required
+              >
+            </div>
+
+            <div>
+              <label for="pickup_time">Pickup time</label>
+              <input
+                id="pickup_time"
+                name="pickup_time"
+                type="time"
+                required
+              >
+            </div>
+          </div>
 
           <label for="message">A little about your requirement</label>
           <textarea
