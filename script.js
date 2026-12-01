@@ -111,12 +111,14 @@ journeyForm?.addEventListener('submit', async event => {
 
   const formData = new FormData(form);
 
-  // Read existing form fields
+  // Read all customer enquiry fields
   const enquiry = {
     name: String(formData.get('name') || '').trim(),
     phone: String(formData.get('phone') || '').trim(),
     email: String(formData.get('email') || '').trim(),
     service: String(formData.get('service') || '').trim(),
+    journey_date: String(formData.get('journey_date') || '').trim(),
+    pickup_time: String(formData.get('pickup_time') || '').trim(),
     message: String(formData.get('message') || '').trim()
   };
 
@@ -124,10 +126,12 @@ journeyForm?.addEventListener('submit', async event => {
   if (
     !enquiry.name ||
     !enquiry.phone ||
-    !enquiry.service
+    !enquiry.service ||
+    !enquiry.journey_date ||
+    !enquiry.pickup_time
   ) {
     status.textContent =
-      'Please complete your name, phone number and service.';
+      'Please complete your name, phone number, service, journey date and pickup time.';
     status.style.color = '#a33b32';
     return;
   }
